@@ -1,0 +1,51 @@
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="registration-form">
+  <h2>Zum Kurs anmelden!</h2>
+  <p class="subtitle">Wähle einen Kurs und erfasse Teilnehmerdaten.</p>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="Name der registrierten Person" />
+    <mat-error *ngIf="hasError('name')">
+      {{ getErrorMessage('name') }}
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email" placeholder="E-Mail Adresse" />
+    <mat-error *ngIf="hasError('email')">
+      {{ getErrorMessage('email') }}
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Geburtsdatum</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="birthdate" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error *ngIf="hasError('birthdate')">
+      {{ getErrorMessage('birthdate') }}
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Kurs</mat-label>
+    <mat-select formControlName="courseId">
+      <mat-option value="" disabled>Bitte auswählen</mat-option>
+      @for (course of store.courses; track course.id) {
+      <mat-option [value]="course.id">{{ course.name }}</mat-option>
+      }
+    </mat-select>
+    <mat-error *ngIf="hasError('courseId')">
+      {{ getErrorMessage('courseId') }}
+    </mat-error>
+  </mat-form-field>
+
+  <mat-checkbox formControlName="newsletter" class="newsletter-checkbox">
+    Anmeldung zum Newsletter für neue Kursangebote
+  </mat-checkbox>
+
+  <button mat-raised-button color="primary" type="submit" class="submit-button">
+    Erfassen
+  </button>
+</form>

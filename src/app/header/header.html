@@ -1,0 +1,13 @@
+<header class="hud-nav">
+  <div class="hud-row">
+    <div class="brand">
+      <img [src]="imagePath" alt="Sport" />
+      <span>{{ title }}</span>
+    </div>
+    <nav class="hud-links">
+      <a [routerLink]="['/dashboard']">Dashboard</a>
+      <a [routerLink]="['/about']">About</a>
+      <a [routerLink]="['/signup']">Sign Up</a>
+    </nav>
+  </div>
+</header>

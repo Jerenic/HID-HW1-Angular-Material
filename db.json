@@ -1,0 +1,254 @@
+{
+  "courses": [
+    {
+      "id": "_iL775j",
+      "name": "Schnuppertauchen",
+      "instructor": "Maximilian Tiefgang",
+      "dates": [
+        {
+          "begin": "2024-11-13T17:00:00",
+          "end": "2024-11-13T19:00:00"
+        },
+        {
+          "begin": "2024-11-14T17:00:00",
+          "end": "2024-11-14T19:00:00"
+        }
+      ],
+      "eventLocationId": 1
+    },
+    {
+      "id": "_iL775p",
+      "name": "Reiten",
+      "instructor": "Cowboy Tim",
+      "dates": [
+        {
+          "begin": "2024-11-13T17:00:00",
+          "end": "2024-11-13T19:00:00"
+        },
+        {
+          "begin": "2024-11-14T17:00:00",
+          "end": "2024-11-14T19:00:00"
+        }
+      ],
+      "eventLocationId": 2
+    },
+    {
+      "id": "_iL775o",
+      "name": "Tennis",
+      "instructor": "Cowboy Tim",
+      "dates": [
+        {
+          "begin": "2024-11-13T17:00:00",
+          "end": "2024-11-13T19:00:00"
+        },
+        {
+          "begin": "2024-11-14T17:00:00",
+          "end": "2024-11-14T19:00:00"
+        }
+      ],
+      "eventLocationId": 2
+    },
+    {
+      "id": "_iL175j",
+      "name": "Yoga",
+      "instructor": "Manuela Ganzentspannt",
+      "dates": [
+        {
+          "begin": "2024-11-13T17:00:00",
+          "end": "2024-11-13T19:00:00"
+        },
+        {
+          "begin": "2024-11-14T17:00:00",
+          "end": "2024-11-14T19:00:00"
+        }
+      ],
+      "eventLocationId": 3
+    },
+    {
+      "id": "_iL775k",
+      "name": "Fußball",
+      "instructor": "Thomas Trainer",
+      "dates": [
+        {
+          "begin": "2024-11-15T16:00:00",
+          "end": "2024-11-15T18:00:00"
+        },
+        {
+          "begin": "2024-11-16T16:00:00",
+          "end": "2024-11-16T18:00:00"
+        }
+      ],
+      "eventLocationId": 4
+    },
+    {
+      "id": "_iL775l",
+      "name": "Basketball",
+      "instructor": "Michael Hoop",
+      "dates": [
+        {
+          "begin": "2024-11-15T18:00:00",
+          "end": "2024-11-15T20:00:00"
+        },
+        {
+          "begin": "2024-11-17T18:00:00",
+          "end": "2024-11-17T20:00:00"
+        }
+      ],
+      "eventLocationId": 4
+    },
+    {
+      "id": "_iL775m",
+      "name": "Schwimmen",
+      "instructor": "Maximilian Tiefgang",
+      "dates": [
+        {
+          "begin": "2024-11-16T10:00:00",
+          "end": "2024-11-16T12:00:00"
+        },
+        {
+          "begin": "2024-11-18T10:00:00",
+          "end": "2024-11-18T12:00:00"
+        }
+      ],
+      "eventLocationId": 1
+    },
+    {
+      "id": "_iL775n",
+      "name": "Pilates",
+      "instructor": "Manuela Ganzentspannt",
+      "dates": [
+        {
+          "begin": "2024-11-15T09:00:00",
+          "end": "2024-11-15T10:30:00"
+        },
+        {
+          "begin": "2024-11-17T09:00:00",
+          "end": "2024-11-17T10:30:00"
+        }
+      ],
+      "eventLocationId": 3
+    },
+    {
+      "id": "_iL775q",
+      "name": "Zumba",
+      "instructor": "Maria Tanzt",
+      "dates": [
+        {
+          "begin": "2024-11-16T19:00:00",
+          "end": "2024-11-16T20:30:00"
+        },
+        {
+          "begin": "2024-11-18T19:00:00",
+          "end": "2024-11-18T20:30:00"
+        }
+      ],
+      "eventLocationId": 5
+    }
+  ],
+  "eventLocations": [
+    {
+      "id": 1,
+      "name": "Schwimmbad Kleines Wien",
+      "address": "Schwimmbadgasse 21, 1220 Wien",
+      "venueByPublicTansport": true
+    },
+    {
+      "id": 2,
+      "name": "Reitclub Amstetten",
+      "address": "Galoppstrecke 1, 3300 Amstetten",
+      "venueByPublicTansport": false
+    },
+    {
+      "id": 3,
+      "name": "Yogastudio Ruheoase",
+      "address": "Schwimmbadgasse 21, 1220 Wien",
+      "venueByPublicTansport": true
+    },
+    {
+      "id": 4,
+      "name": "Sportzentrum Wien",
+      "address": "Sportplatzstraße 5, 1010 Wien",
+      "venueByPublicTansport": true
+    },
+    {
+      "id": 5,
+      "name": "Tanzstudio Bewegt",
+      "address": "Tanzgasse 12, 1030 Wien",
+      "venueByPublicTansport": true
+    }
+  ],
+  "registrations": [
+    {
+      "id": 1,
+      "name": "Testuser",
+      "birthdate": "2024-11-13",
+      "courseId": "_iL775j"
+    },
+    {
+      "id": 2,
+      "name": "Julia",
+      "birthdate": "2024-11-13",
+      "courseId": "_iL775p"
+    },
+    {
+      "name": "Jernic",
+      "birthdate": "2004-11-28T23:00:00.000Z",
+      "courseId": "_iL775j",
+      "id": 3
+    },
+    {
+      "id": 4,
+      "name": "Max Mustermann",
+      "birthdate": "1995-05-15",
+      "courseId": "_iL775k"
+    },
+    {
+      "id": 5,
+      "name": "Anna Schmidt",
+      "birthdate": "1998-08-22",
+      "courseId": "_iL775l"
+    },
+    {
+      "id": 6,
+      "name": "Peter Müller",
+      "birthdate": "1992-03-10",
+      "courseId": "_iL775m"
+    },
+    {
+      "id": 7,
+      "name": "Lisa Weber",
+      "birthdate": "2000-12-05",
+      "courseId": "_iL775n"
+    },
+    {
+      "id": 8,
+      "name": "David Fischer",
+      "birthdate": "1997-07-18",
+      "courseId": "_iL775q"
+    },
+    {
+      "id": 9,
+      "name": "Sarah Becker",
+      "birthdate": "1999-09-30",
+      "courseId": "_iL775j"
+    },
+    {
+      "id": 10,
+      "name": "Tom Wagner",
+      "birthdate": "1994-01-25",
+      "courseId": "_iL775p"
+    },
+    {
+      "id": 11,
+      "name": "Maria Huber",
+      "birthdate": "2001-06-14",
+      "courseId": "_iL775o"
+    },
+    {
+      "id": 12,
+      "name": "Felix Bauer",
+      "birthdate": "1996-11-08",
+      "courseId": "_iL175j"
+    }
+  ]
+}

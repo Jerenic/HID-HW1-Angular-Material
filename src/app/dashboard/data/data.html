@@ -1,0 +1,68 @@
+<div class="data-container container-sao">
+  <!-- Kurse Grid -->
+  <h1 class="section-title">Alle Kurse</h1>
+  <div class="grid-wrapper">
+    <div class="grid-container courses-grid">
+      <!-- Header Row -->
+      <div class="grid-row header-row">
+        <div class="grid-cell header-cell">Kurs</div>
+        <div class="grid-cell header-cell">Veranstaltungsort</div>
+        <div class="grid-cell header-cell">Adresse</div>
+        <div class="grid-cell header-cell">Öffentlich</div>
+        <div class="grid-cell header-cell">Kursleiter</div>
+        <div class="grid-cell header-cell">Termine</div>
+      </div>
+
+      <!-- Data Rows -->
+      @for(course of store.courses; track course.id) {
+      <div class="grid-row data-row">
+        <div class="grid-cell">{{ course.name }}</div>
+        <div class="grid-cell">{{ course.eventLocation.name }}</div>
+        <div class="grid-cell">{{ course.eventLocation.address }}</div>
+        <div class="grid-cell">
+          @if (course.eventLocation.venueByPublicTansport) {
+          <span class="chip ok">Ja</span>
+          } @else {
+          <span class="chip no">Nein</span>
+          }
+        </div>
+        <div class="grid-cell">{{ course.instructor }}</div>
+        <div class="grid-cell">
+          <ul>
+            @for(date of course.dates; track $index) {
+            <li>
+              <span>{{ date.begin | date : 'MMM dd, yyyy' }}</span>
+              <span class="date-time">
+                {{ date.begin | date : 'HH:mm' }} - {{ date.end | date : 'HH:mm' }}
+              </span>
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Anmeldungen Grid -->
+  <h1 class="section-title">Alle Anmeldungen</h1>
+  <div class="grid-wrapper">
+    <div class="grid-container registrations-grid">
+      <!-- Header Row -->
+      <div class="grid-row header-row">
+        <div class="grid-cell header-cell">Name</div>
+        <div class="grid-cell header-cell">Geburtsdatum</div>
+        <div class="grid-cell header-cell">Kurs</div>
+      </div>
+
+      <!-- Data Rows -->
+      @for(registration of store.registrations; track registration.id) {
+      <div class="grid-row data-row">
+        <div class="grid-cell">{{ registration.name }}</div>
+        <div class="grid-cell">{{ registration.birthdate | date : 'MMM dd, yyyy' }}</div>
+        <div class="grid-cell">{{ registration.course?.name }}</div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,580 @@
+/* =========================
+   Aero Style Theme
+   for Angular Material
+   ========================= */
+
+:root {
+  --sky-0: #f6fbff;
+  --sky-1: #e8f6ff;
+  --sky-2: #d7efff;
+
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --stroke: rgba(120, 180, 255, 0.35);
+
+  --text: #0b1a2a;
+  --muted: rgba(11, 26, 42, 0.72);
+
+  --aqua: #24d3ff;
+  --azure: #3b82f6;
+  --teal: #2dd4bf;
+
+  --shadow: 0 18px 50px rgba(0, 35, 80, 0.18);
+  --shadow-soft: 0 10px 30px rgba(0, 35, 80, 0.12);
+  --glow: 0 0 0 4px rgba(36, 211, 255, 0.18);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: radial-gradient(900px 600px at 12% 12%, rgba(36, 211, 255, 0.2), transparent 60%),
+    radial-gradient(800px 520px at 88% 18%, rgba(59, 130, 246, 0.18), transparent 62%),
+    radial-gradient(700px 520px at 55% 92%, rgba(45, 212, 191, 0.14), transparent 60%),
+    linear-gradient(180deg, var(--sky-0), var(--sky-1) 45%, var(--sky-2));
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(12px 12px at 20% 35%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(10px 10px at 70% 25%, rgba(255, 255, 255, 0.45), transparent 70%),
+    radial-gradient(14px 14px at 55% 65%, rgba(255, 255, 255, 0.35), transparent 72%);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.container-sao {
+  width: min(1200px, 94vw);
+  margin: 28px auto 64px;
+}
+
+.hud-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  margin: 12px auto 28px;
+  padding: 14px 22px;
+  width: min(1200px, 94vw);
+
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.45));
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.hud-nav::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(36, 211, 255, 0.85),
+    rgba(59, 130, 246, 0.65),
+    transparent
+  );
+  filter: blur(0.3px);
+  opacity: 0.9;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+  color: var(--text);
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.hud-links {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-links a {
+  color: rgba(11, 26, 42, 0.78);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.hud-links a:hover {
+  background: rgba(36, 211, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(36, 211, 255, 0.28) inset;
+  color: var(--text);
+}
+
+.glass {
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.52));
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+
+.card-content {
+  padding: 28px;
+}
+
+.card-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text);
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Section title */
+.section-title {
+  margin: 36px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  color: var(--text);
+}
+
+
+/* Mat Form Field */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 0.58) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(120, 180, 255, 0.35) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset !important;
+  backdrop-filter: blur(8px);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  border-color: rgba(36, 211, 255, 0.65) !important;
+  box-shadow: var(--glow), 0 1px 0 rgba(255, 255, 255, 0.7) inset !important;
+}
+
+.mat-mdc-form-field-error {
+  color: #ff6b6b !important;
+}
+
+/* Material Form Field Outline Fixes */
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(120, 180, 255, 0.35) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(36, 211, 255, 0.65) !important;
+  border-width: 2px !important;
+}
+
+/* Label Position fix */
+.mat-mdc-form-field .mat-mdc-floating-label {
+  color: var(--muted) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: var(--azure) !important;
+}
+
+/* Mat Input */
+.mat-mdc-input-element {
+  color: var(--text) !important;
+  padding-right: 48px !important; /* Platz für das Icon */
+}
+
+.mat-mdc-input-element::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.7;
+}
+
+.mat-mdc-form-field-icon-suffix {
+  position: absolute !important;
+  right: 4px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+}
+
+.mat-mdc-form-field-icon-suffix .mat-mdc-icon-button {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+}
+
+.mat-mdc-form-field-icon-suffix .mat-mdc-icon-button mat-icon {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 22px !important;
+  line-height: 22px !important;
+  color: var(--azure) !important;
+  display: block !important;
+}
+
+.mat-mdc-form-field-icon-suffix .mat-mdc-icon-button:hover mat-icon {
+  color: var(--aqua) !important;
+}
+
+/* Mat Select */
+.mat-mdc-select {
+  color: var(--text) !important;
+}
+
+.mat-mdc-select-trigger {
+  background: transparent !important;
+}
+
+/* Mat Button */
+.mat-mdc-raised-button.mat-primary {
+  appearance: none;
+  border: none;
+  border-radius: 16px !important;
+  padding: 14px 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  color: rgba(4, 20, 35, 0.92) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(36, 211, 255, 0.95),
+    rgba(45, 212, 191, 0.85),
+    rgba(59, 130, 246, 0.75)
+  ) !important;
+  box-shadow: 0 14px 30px rgba(36, 211, 255, 0.25) !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease !important;
+}
+
+.mat-mdc-raised-button.mat-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(36, 211, 255, 0.32) !important;
+}
+
+.mat-mdc-raised-button.mat-primary::after {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 60%);
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.mat-mdc-raised-button.mat-primary:hover::after {
+  opacity: 0.7;
+  transform: translateX(20%);
+}
+
+/* Mat Checkbox */
+.mat-mdc-checkbox {
+  --mdc-checkbox-selected-checkmark-color: rgba(4, 20, 35, 0.92) !important;
+  --mdc-checkbox-selected-focus-icon-color: var(--aqua) !important;
+  --mdc-checkbox-selected-hover-icon-color: var(--aqua) !important;
+  --mdc-checkbox-selected-icon-color: var(--aqua) !important;
+  --mdc-checkbox-selected-pressed-icon-color: var(--teal) !important;
+}
+
+.mat-mdc-checkbox-label {
+  color: var(--text) !important;
+}
+
+/* Mat Datepicker */
+.mat-datepicker-toggle {
+  color: var(--azure) !important;
+}
+
+.sao-table-wrap {
+  overflow: auto;
+  border-radius: 22px;
+}
+
+.data-container {
+  padding: 0 !important;
+}
+
+.grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0;
+  width: 100%;
+  margin-bottom: 32px;
+
+  @media (min-width: 768px) {
+    .grid-container {
+      grid-column: 2 / 12;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .grid-container {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.grid-container {
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.52));
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: block;
+}
+
+.grid-row {
+  display: grid;
+  gap: 1px;
+  border-bottom: 1px solid rgba(120, 180, 255, 0.15);
+  transition: all 0.2s ease;
+
+  @media (min-width: 768px) {
+    min-height: 60px;
+    align-items: center;
+  }
+
+  @media (max-width: 767px) {
+    min-height: auto;
+    align-items: start;
+  }
+}
+
+.courses-grid .grid-row {
+  grid-template-columns: 2fr 2fr 2fr 1.5fr 2fr 3fr !important;
+}
+
+.registrations-grid .grid-row {
+  grid-template-columns: 2fr 2fr 3fr !important;
+}
+
+.header-row {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.65)) !important;
+  border-bottom: 2px solid rgba(120, 180, 255, 0.45) !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-cell {
+  background: transparent !important;
+  color: rgba(11, 26, 42, 0.85) !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 700 !important;
+  padding: 14px 16px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.data-row {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+.data-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.42) !important;
+}
+
+.data-row:hover {
+  background: rgba(36, 211, 255, 0.12) !important;
+  box-shadow: inset 4px 0 0 rgba(36, 211, 255, 0.85);
+  transform: translateX(2px);
+}
+
+.grid-cell {
+  padding: 14px 16px !important;
+  color: rgba(11, 26, 42, 0.88) !important;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 767px) {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid rgba(120, 180, 255, 0.12);
+    align-items: flex-start;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.grid-cell ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style-type: none;
+}
+
+.grid-cell li {
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.grid-cell li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--aqua);
+  font-weight: bold;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.chip.ok {
+  color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+  border-color: var(--teal);
+}
+
+.chip.no {
+  color: var(--azure);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--azure);
+}
+
+@media (max-width: 767px) {
+  .hud-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hud-links {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hud-links a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .courses-grid .grid-row,
+  .registrations-grid .grid-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-cell {
+    border-bottom: 1px solid rgba(120, 180, 255, 0.12);
+  }
+
+  .grid-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+.signup-container {
+  background: transparent !important;
+  padding: 20px !important;
+  min-height: auto !important;
+  animation: none !important;
+
+  &::before,
+  &::after {
+    display: none !important;
+  }
+}
+
+.signup-card {
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.52)) !important;
+  border: 1px solid var(--stroke) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: var(--shadow) !important;
+  animation: none !important;
+
+  &::before {
+    display: none !important;
+  }
+
+  &:hover {
+    transform: none !important;
+  }
+}
+
+.signup-title {
+  background: linear-gradient(135deg, var(--aqua), var(--azure)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.registration-form {
+  max-width: 800px !important;
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.52));
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  padding: 32px !important;
+  margin: 28px auto !important;
+}
+
+.registration-form h2 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--aqua), var(--azure));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+

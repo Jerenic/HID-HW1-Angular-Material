@@ -1,0 +1,131 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h1 class="signup-title">Sign Up</h1>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+      <!-- Name Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter your name" />
+        <mat-error *ngIf="hasError('name')">
+          {{ getErrorMessage('name') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Email Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Enter your email" />
+        <mat-hint>We don't send spam to our users.</mat-hint>
+        <mat-error *ngIf="hasError('email')">
+          {{ getErrorMessage('email') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Birthdate Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Geburtstag</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="birthdate" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="hasError('birthdate')">
+          {{ getErrorMessage('birthdate') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password Field -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="togglePasswordVisibility(); $event.stopPropagation()"
+          type="button"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          [attr.aria-pressed]="showPassword"
+        >
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-hint>Password must be at least 6 characters long</mat-hint>
+        <mat-error *ngIf="hasError('password')">
+          {{ getErrorMessage('password') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Newsletter Checkbox -->
+      <mat-checkbox formControlName="newsletter" class="newsletter-checkbox">
+        Anmeldung zum Newsletter für neue Kursangebote
+      </mat-checkbox>
+
+      <!-- Required Fields Note -->
+      <div class="required-note">
+        <span class="required-asterisk">*</span>
+        <span class="required-text">Required fields</span>
+      </div>
+
+      <!-- Submit Button -->
+      <button mat-raised-button color="primary" type="submit" class="submit-button">
+        Sign Up
+      </button>
+    </form>
+
+    <!-- Login Link -->
+    <div class="login-link">
+      Already have an account?
+      <a href="#" (click)="openLoginModal(); $event.preventDefault()" class="login-link-text"
+        >Log in to your account</a
+      >
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div *ngIf="showLoginModal" class="modal-overlay" (click)="closeLoginModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeLoginModal()">&times;</button>
+      <h2 class="modal-title">Log In</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="Enter your email" />
+          <mat-error *ngIf="hasLoginError('email')">
+            {{ getLoginErrorMessage('email') }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="showLoginPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Enter your password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="toggleLoginPasswordVisibility(); $event.stopPropagation()"
+            type="button"
+            [attr.aria-label]="showLoginPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showLoginPassword"
+            class="password-toggle-button"
+          >
+            <mat-icon class="password-icon">{{ showLoginPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="hasLoginError('password')">
+            {{ getLoginErrorMessage('password') }}
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="submit-button">
+          Log In
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
